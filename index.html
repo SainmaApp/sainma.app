@@ -20,7 +20,6 @@
       --fg-muted:   rgba(255, 255, 255, 0.28);
       --fg-dim:     rgba(255, 255, 255, 0.12);
       --glow-color: rgba(255, 255, 255, 0.04);
-      --strip-border: rgba(255, 255, 255, 0.4);
     }
 
 ```
@@ -31,7 +30,6 @@
     --fg-muted:   rgba(0, 0, 0, 0.32);
     --fg-dim:     rgba(0, 0, 0, 0.12);
     --glow-color: rgba(0, 0, 0, 0.03);
-    --strip-border: rgba(0, 0, 0, 0.3);
   }
 }
 
@@ -70,30 +68,7 @@ body::before {
   z-index: 0;
 }
 
-/* ── Film strips ── */
-.strip {
-  position: fixed;
-  top: 0;
-  width: 36px;
-  display: flex;
-  flex-direction: column;
-  z-index: 2;
-  opacity: 0.07;
-}
-.strip-left  { left: 16px;  animation: scrollDown 16s linear infinite; }
-.strip-right { right: 16px; animation: scrollUp   20s linear infinite; }
 
-.strip-frame {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--strip-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 3px;
-  font-size: 13px;
-  flex-shrink: 0;
-}
 
 /* ── Main ── */
 main {
@@ -169,18 +144,11 @@ main {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.1; }
 }
-@keyframes scrollDown {
-  from { transform: translateY(0); }
-  to   { transform: translateY(-50%); }
-}
-@keyframes scrollUp {
-  from { transform: translateY(-50%); }
-  to   { transform: translateY(0); }
-}
+
 
 /* ── Mobile ── */
 @media (max-width: 560px) {
-  .strip, .eyebrow-line { display: none; }
+  .eyebrow-line { display: none; }
 }
 ```
 
@@ -189,28 +157,6 @@ main {
 <body>
 
   <div id="glow"></div>
-
-  <div class="strip strip-left">
-    <div class="strip-frame">🎬</div><div class="strip-frame">🎞</div>
-    <div class="strip-frame">🎭</div><div class="strip-frame">🎪</div>
-    <div class="strip-frame">🌍</div><div class="strip-frame">🎬</div>
-    <div class="strip-frame">🎞</div><div class="strip-frame">🎭</div>
-    <div class="strip-frame">🎬</div><div class="strip-frame">🎞</div>
-    <div class="strip-frame">🎭</div><div class="strip-frame">🎪</div>
-    <div class="strip-frame">🌍</div><div class="strip-frame">🎬</div>
-    <div class="strip-frame">🎞</div><div class="strip-frame">🎭</div>
-  </div>
-
-  <div class="strip strip-right">
-    <div class="strip-frame">🌏</div><div class="strip-frame">🎨</div>
-    <div class="strip-frame">🎬</div><div class="strip-frame">🌎</div>
-    <div class="strip-frame">🎞</div><div class="strip-frame">🎭</div>
-    <div class="strip-frame">🎬</div><div class="strip-frame">🌏</div>
-    <div class="strip-frame">🌏</div><div class="strip-frame">🎨</div>
-    <div class="strip-frame">🎬</div><div class="strip-frame">🌎</div>
-    <div class="strip-frame">🎞</div><div class="strip-frame">🎭</div>
-    <div class="strip-frame">🎬</div><div class="strip-frame">🌏</div>
-  </div>
 
   <main>
     <div class="eyebrow">
