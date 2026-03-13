@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sainma — Where Every Story Lives</title>
+  <meta name="description" content="Sainma is a global cinema discovery platform. Movies, series, anime, and more from every language and culture — coming soon." />
+  <meta property="og:title" content="Sainma — Where Every Story Lives" />
+  <meta property="og:description" content="One platform. Every language. Infinite stories." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+```
+html, body {
+  height: 100%;
+  background: #000;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+/* Subtle grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Cursor glow */
+#glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: left 0.1s ease-out, top 0.1s ease-out;
+  z-index: 0;
+}
+
+/* Film strips */
+.strip {
+  position: fixed;
+  top: 0;
+  width: 36px;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+  opacity: 0.08;
+}
+.strip-left  { left: 16px; animation: scrollDown 16s linear infinite; }
+.strip-right { right: 16px; animation: scrollUp 20s linear infinite; }
+
+.strip-frame {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.5);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 3px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+@keyframes scrollDown {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+@keyframes scrollUp {
+  0%   { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+/* Main */
+main {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+}
+
+/* Eyebrow */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  font-weight: 500;
+  margin-bottom: 32px;
+  animation: fadeUp 0.7s 0.15s ease forwards;
+}
+.eyebrow-line {
+  width: 32px; height: 1px;
+  background: rgba(255,255,255,0.18);
+}
+.blink {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  animation: blink 2.4s infinite;
+}
+
+/* Logo */
+.logo-wrap {
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.35s ease forwards;
+  line-height: 1;
+}
+.logo-s {
+  font-family: 'Bebas Neue', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(80px, 15vw, 148px);
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+.logo-rest {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: clamp(80px, 15vw, 148px);
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+
+.tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-style: normal;
+  font-weight: 300;
+  font-size: clamp(13px, 2vw, 18px);
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.55s ease forwards;
+}
+
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.1; }
+}
+
+@media (max-width: 560px) {
+  .strip { display: none; }
+  .eyebrow-line { display: none; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <div id="glow"></div>
+
+  <div class="strip strip-left">
+    <div class="strip-frame">🎬</div><div class="strip-frame">🎞</div>
+    <div class="strip-frame">🎭</div><div class="strip-frame">🎪</div>
+    <div class="strip-frame">🌍</div><div class="strip-frame">🎬</div>
+    <div class="strip-frame">🎞</div><div class="strip-frame">🎭</div>
+    <div class="strip-frame">🎬</div><div class="strip-frame">🎞</div>
+    <div class="strip-frame">🎭</div><div class="strip-frame">🎪</div>
+    <div class="strip-frame">🌍</div><div class="strip-frame">🎬</div>
+    <div class="strip-frame">🎞</div><div class="strip-frame">🎭</div>
+  </div>
+  <div class="strip strip-right">
+    <div class="strip-frame">🌏</div><div class="strip-frame">🎨</div>
+    <div class="strip-frame">🎬</div><div class="strip-frame">🌎</div>
+    <div class="strip-frame">🎞</div><div class="strip-frame">🎭</div>
+    <div class="strip-frame">🎬</div><div class="strip-frame">🌏</div>
+    <div class="strip-frame">🌏</div><div class="strip-frame">🎨</div>
+    <div class="strip-frame">🎬</div><div class="strip-frame">🌎</div>
+    <div class="strip-frame">🎞</div><div class="strip-frame">🎭</div>
+    <div class="strip-frame">🎬</div><div class="strip-frame">🌏</div>
+  </div>
+
+  <main>
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="blink"></span>
+      Coming Soon
+      <span class="blink"></span>
+      <span class="eyebrow-line"></span>
+    </div>
+
+```
+<div class="logo-wrap">
+  <span class="logo-s">S</span><span class="logo-rest">ainma</span>
+</div>
+
+<p class="tagline">Where Every Story Lives.</p>
+```
+
+  </main>
+
+  <script>
+    const glow = document.getElementById('glow');
+    document.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top  = e.clientY + 'px';
+    });
+  </script>
+
+</body>
+</html>
